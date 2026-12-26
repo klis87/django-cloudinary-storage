@@ -147,6 +147,14 @@ use below code:
 {% cloudinary test_model_instance.image.name width=100 height=100 %}
 ```
 
+To do the same outside of templates, for example in a REST API, use `CloudinaryImage`:
+
+```python
+from cloudinary import CloudinaryImage
+
+url = CloudinaryImage(test_model_instance.image.name).build_url(width=100, height=100, crop='fill')
+```
+
 Of course, this only scratched the surface. Cloudinary is extremely powerful and I highly recommend you to check
 [pycloudinary](https://github.com/cloudinary/pycloudinary) documentation.
 
@@ -203,6 +211,25 @@ class TestModelWithVideoAndImage(models.Model):
                              validators=[validate_video])
     image = models.ImageField(upload_to='images/', blank=True)  # no need to set storage, field will use the default one
 ```
+
+### Client-side uploading
+
+If you upload files directly from a browser to Cloudinary, Django storage is not used for the upload.
+You can still connect such a file to your model, just assign `public_id` returned by Cloudinary to the field:
+
+```python
+test_model_instance.image = public_id  # for example 'media/images/file_abc123'
+test_model_instance.save()
+```
+
+Please note that:
+
+- `public_id` comes from the browser, so validate it before saving, for example by verifying the signature
+  of Cloudinary upload response
+- files must be uploaded to a folder which starts with your `PREFIX` setting (`MEDIA_URL` by default),
+  like `media/images`, otherwise their urls will be incorrect
+- files must have `MEDIA_TAG` tag (`media` by default), otherwise `deleteorphanedmedia` won't find them
+- resource type of files must match the storage of the field, for example `image` for `MediaCloudinaryStorage`
 
 ## Usage with static files
 
@@ -454,3 +481,8 @@ $ uv run --env-file .env python manage.py runserver
 ```
 
 Files are uploaded to Cloudinary under `e2e-static` and `e2e-media` prefixes and tags.
+
+## Contributors
+
+Thanks to [everyone who contributed](https://github.com/klis87/django-cloudinary-storage/graphs/contributors)
+to this library, especially to [@obatabba](https://github.com/obatabba) for the work on support of newer Django versions.

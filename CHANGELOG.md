@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.1 (unreleased)
+
+### Fixed
+
+- `MAGIC_FILE_PATH` setting was ignored by `validate_video` on Windows (#23).
+
+### Changed
+
+- Documented client-side uploading (#10) and image transformations outside of templates (#34).
+
 ## 0.4.0 (2026-12-26)
 
 ### Breaking changes
