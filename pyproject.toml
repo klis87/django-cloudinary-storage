@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "django-cloudinary-storage"
-version = "0.4.0"
+version = "0.4.1"
 description = """Django package that provides Cloudinary storages for both media and static files \
 as well as management commands for removing unnecessary files."""
 readme = "README.md"
